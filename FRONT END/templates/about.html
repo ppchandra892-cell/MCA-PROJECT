@@ -1,0 +1,36 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+         <a class="nav-link" href="{{url_for('index')}}" style="color: white;">Home</a>
+      </li>
+      <li class="nav-item active">
+            <a class="nav-link" href="{{url_for('about')}}" style="color: yellow;">About</a>
+      </li>
+      <li class="nav-item">
+            <a class="nav-link" href="{{url_for('register')}}" style="color: white;">Register</a>
+      </li>
+      <li class="nav-item">
+            <a class="nav-link" href="{{url_for('login')}}" style="color: white;">Login</a>
+      </li>
+    </ul>
+{% endblock %}
+
+{% block content %}
+   <div class="about_section layout_padding">
+      <div class="container">
+         <div class="about_section_2 layout_padding">
+            <div class="image_iman">
+               <img src="/static/images/pexels-rdne-6129115.jpg" class="about_img" style="margin-top: -100px;">
+            </div>
+            <div class="about_taital_box" style="margin-top: -1000px; width: 1000px;">
+               <h1 class="about_taital_1">Medicare Fraud Detection</h1>
+               <p class=" about_text" style="text-align: justify;">
+                  This project presents a novel approach to enhance Medicare fraud detection by addressing the issue of class imbalance using Synthetic Minority Over-sampling Technique combined with Edited Nearest Neighbors (SMOTE-ENN). Traditional fraud detection methods often struggle with imbalanced datasets, where legitimate claims vastly outnumber fraudulent ones, leading to high false negative rates. Our methodology integrates SMOTE-ENN with machine learning algorithms, including Extreme Gradient Boosting (XGBoost), Adaptive Boosting (Adaboost), Light Gradient Boosting Machine (LGBM), Decision Trees (DT), Logistic Regression (LR), and Random Forest Classifiers. The project involves comprehensive data preprocessing, application of SMOTE-ENN to balance the dataset, and training of the models. Performance is evaluated using metrics such as accuracy, precision, recall, F1-score, and AUC-ROC. Experimental results demonstrate that the proposed approach significantly improves the models' ability to detect fraudulent claims, with Decision Trees achieving the highest performance. This study highlights the importance of addressing class imbalance in healthcare fraud detection and provides a robust framework for enhancing detection accuracy.
+               </p>
+            </div>
+         </div>
+      </div>
+   </div>
+{% endblock %}

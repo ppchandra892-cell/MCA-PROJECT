@@ -1,0 +1,84 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('home')}}" style="color: white;">Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('upload')}}" style="color: white;">Upload</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('split')}}" style="color: white;">Data split</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('model')}}" style="color: white;">Model Selection</a>
+        </li>
+        <li class="nav-item active">
+            <a class="nav-link" href="{{url_for('prediction')}}" style="color: yellow;">Prediction</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('index')}}" style="color: white;">Logout</a>
+        </li>
+    </ul>
+{% endblock %}
+
+{% block content %}
+    <div class="contact_section layout_padding" style="margin-top: -100px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12">
+                    <center>
+                        {% if prediction %}
+                            <h1 style="color: white;">
+                                <div style="background-color: rgba(0, 0, 0, 0.568); width: 300px;">
+                                    Prediction : <b>{{prediction}}</b></h1>
+                                </div>
+                        {% endif %}
+                    </center>
+                    
+                    <h1 class="contact_taital">Enter data</h1>
+                    <div class="bulit_icon"><img src="/static/images/bulit-icon.png"></div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="contact_section_2">
+                <div class="row">
+                    <div class="col-md-12">
+                        <form action="{{url_for('prediction')}}" method="post">
+                            <div class="mail_section_1">
+
+                                <select name="Rndrng_Prvdr_Gndr" class="mail_text" required>
+                                    <option value="">Choose Gender of the provider</option>
+                                    <option value="0">Female</option>
+                                    <option value="1">Male</option>
+                                    <option value="2">Others</option>
+                                </select>
+
+                                <select name="Rndrng_Prvdr_Ent_Cd" class="mail_text" required>
+                                    <option value="">Entity code - the provider is an individual or an organization</option>
+                                    <option value="0">Individual</option>
+                                    <option value="1">Organization</option>
+                                </select>
+
+                                <input type="number" step="0.0001" name="Tot_Benes" class="mail_text" placeholder="Total number of unique Medicare beneficiaries served by the provider" required>
+                                <input type="number" step="0.0001" name="Med_Tot_Benes" class="mail_text" placeholder="Total number of Medicare beneficiaries received from the provider" required>
+                                <input type="number" step="0.0001" name="Bene_Age_65_74_Cnt" class="mail_text" placeholder="Count of Medicare beneficiaries aged 65 to 74" required>
+                                <input type="number" step="0.0001" name="Bene_Age_75_84_Cnt" class="mail_text" placeholder="Count of Medicare beneficiaries aged 75 to 84" required>
+                                <input type="number" step="0.0001" name="Bene_Age_GT_84_Cnt" class="mail_text" placeholder="Count of Medicare beneficiaries over the age of 84" required>
+                                <input type="number" step="0.0001" name="Bene_Feml_Cnt" class="mail_text" placeholder="Count of female Medicare beneficiaries" required>
+                                <input type="number" step="0.0001" name="Bene_Male_Cnt" class="mail_text" placeholder="Count of male Medicare beneficiaries" required>
+                                <input type="number" step="0.0001" name="Bene_Race_Wht_Cnt" class="mail_text" placeholder="Count of Medicare beneficiaries identified as White" required>
+                                
+                                <center>
+                                    <button type="submit" class="btn btn-info" style="margin-top: 20px; width: 30%;">Submit</button>
+                                </center>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
